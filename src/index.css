@@ -1,0 +1,269 @@
+:root {
+  /* Primary: Menggunakan warna Ruby/Bordeaux yang elegan */
+  --primary: #9b1c1c;
+  --primary-hover: #7f1d1d;
+
+  /* Background: Charcoal gelap dengan sedikit kehangatan (bukan hitam pekat) */
+  --bg-dark: #121010;
+
+  /* Card: Menggunakan warna solid yang sedikit lebih terang untuk kedalaman */
+  --bg-card: #1c1919;
+
+  /* Text: Putih tulang (Broken White) agar nyaman di mata */
+  --text-main: #f3f4f6;
+
+  /* Muted: Abu-abu hangat (bukan hitam) agar ada hierarki visual */
+  --text-muted: #9ca3af;
+
+  /* Border: Sangat tipis dan halus */
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  /* Status: Warna yang lebih "mature" */
+  --success: #166534;
+  --error: #991b1b;
+  --warning: #b45309;
+
+  /* Glass Effect: Dibuat lebih subtle */
+  --glass-bg: rgba(255, 255, 255, 0.01);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  /* Grainy/Noise texture subtle feel */
+  background-image:
+    radial-gradient(at 0% 0%, rgba(155, 28, 28, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 0, 0, 0.2) 0px, transparent 50%);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  /* Gradien lembut dari putih ke abu-abu terang */
+  background: linear-gradient(to bottom, #ffffff, #a1a1aa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: #0a0a0a;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.btn-outline:hover {
+  border-color: var(--text-main);
+  color: var(--text-main);
+}
+
+.btn-danger {
+  background: rgba(153, 27, 27, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(153, 27, 27, 0.3);
+}
+
+.btn-danger:hover {
+  background: var(--error);
+  color: white;
+}
+
+.badge {
+  padding: 0.2rem 0.75rem;
+  border-radius: 4px;
+  /* Sedikit kotak agar tidak terlalu 'playful' */
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-passed {
+  background: rgba(22, 101, 52, 0.2);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.badge-failed {
+  background: rgba(153, 27, 27, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.85rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid transparent;
+}
+
+.rule-item:hover {
+  border-color: var(--border-color);
+}
+
+pre {
+  background: #0a0a0a;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+  overflow-x: auto;
+  font-size: 0.85rem;
+  color: #d1d5db;
+}
+
+.loader {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 0.8s linear infinite;
+}
+
+/* Tabs */
+.tab-group {
+  background: #0a0a0a;
+  padding: 4px;
+  border-radius: 8px;
+  display: inline-flex;
+  border: 1px solid var(--border-color);
+}
+
+.btn-tab {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 6px;
+  color: var(--text-muted);
+  background: transparent;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-tab.active {
+  background: var(--primary);
+  color: white;
+}
